@@ -1,8 +1,7 @@
 package edu.siena.csis225.lab9;
 
 /*
- * Copied from 
-Problem Set 1
+ * Copied from Problem Set 1
  * UbbiDubbi.java
  * 
  * @author Ira Goldstein
