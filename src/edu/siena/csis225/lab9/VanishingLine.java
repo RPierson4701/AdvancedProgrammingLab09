@@ -19,7 +19,7 @@ public class VanishingLine extends Thread {
     private Point p1, p2;
     private Color curColor;
     private JComponent container;
-    private int x;
+    private final int x;
     private final int DELAY_SLEEP = 1000;
     private int screenSize;
     private boolean done;
@@ -32,7 +32,7 @@ public class VanishingLine extends Thread {
         curColor = new Color(0,0,0);
         this.container = container;
         this.screenSize = container.getHeight();
-        this.x = screenSize/33;
+        this.x = 1;
         done = false;
         //this.speed = 1;
     }
@@ -42,17 +42,29 @@ public class VanishingLine extends Thread {
      */
     @Override
     public void run(){
-        while (p1.y < screenSize) {
+        try { 
+                sleep(10000);
+                System.out.println("Sleep");
+            }
+        catch (InterruptedException e){
+                //p1.translate(0, (int)speed);
+                //speed += 0.3;
+        }
+        
+        while (curColor.getBlue() <= 255) {
+            
             try { 
-                sleep(DELAY_SLEEP);
+                sleep(330);
+                System.out.println("Sleep2");
             }
             catch (InterruptedException e){
                 //p1.translate(0, (int)speed);
                 //speed += 0.3;
-                container.repaint();
+            }
+            container.repaint();
         }
         
-        }
+        done = true;
     }
 
     /**
