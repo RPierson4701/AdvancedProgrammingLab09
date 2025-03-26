@@ -51,17 +51,28 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 
 		// JPanel with a paintComponent method
 		panel = new JPanel() {
-			@Override
-			public void paintComponent(Graphics g) {
+                    @Override
+                    public void paintComponent(Graphics g) {
 
-				// first, we should call the paintComponent method we are
-				// overriding in JPanel
-				super.paintComponent(g);
-
-				// redraw our graphics items
-				redraw(g);
-			}
-		};
+                            // first, we should call the paintComponent method we are
+                            // overriding in JPanel
+                            super.paintComponent(g);
+                            // redraw each ball at its current position,
+                            // remove the ones that are done along the way
+                            int i = 0;
+                            while (i < lines.size()) {
+                                    VanishingLine b = lines.get(i);
+                                    if (b.done()) {
+                                            lines.remove(i);
+                                    } else {
+                                            b.paint(g);
+                                            i++;
+                                    }
+                            }
+                            // redraw our graphics items
+                            redraw(g);
+                        }
+                    };
 		frame.add(panel);
 		panel.addMouseListener(this);
 		panel.addMouseMotionListener(this);
@@ -79,9 +90,11 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 
 	@Override
 	public void mouseDragged(MouseEvent e) {
-
-		lines.add(new VanishingLine(lastMouse, e.getPoint(), panel));
+                VanishingLine vl = new VanishingLine(lastMouse, e.getPoint(), panel);
+		lines.add(vl);
 		lastMouse = e.getPoint();
+                
+                vl.start();
 		panel.repaint();
 	}
 
