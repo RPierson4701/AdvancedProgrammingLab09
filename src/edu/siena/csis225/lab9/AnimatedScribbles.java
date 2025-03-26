@@ -20,7 +20,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 
 	// a list of pairs of points to keep track of the start and end coordinates
 	// where we need to draw lines
-	private ArrayList<FallingLine> lines = new ArrayList<>();
+	private ArrayList<VanishingLine> lines = new ArrayList<>();
 
 	// previous mouse point for the next line to draw
 	private Point lastMouse;
@@ -33,7 +33,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 	protected void redraw(Graphics g) {
 
 		// draw all of the lines in the list
-		for (FallingLine l : lines) {
+		for (VanishingLine l : lines) {
 			l.paint(g);
 		}
 	}
@@ -80,7 +80,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 	@Override
 	public void mouseDragged(MouseEvent e) {
 
-		lines.add(new FallingLine(lastMouse, e.getPoint()));
+		lines.add(new VanishingLine(lastMouse, e.getPoint(), panel));
 		lastMouse = e.getPoint();
 		panel.repaint();
 	}
