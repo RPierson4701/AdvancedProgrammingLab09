@@ -4,7 +4,7 @@ package edu.siena.csis225.lab9;
  * Copied from Problem Set 1
  * UbbiDubbi.java
  * 
- * @author Ira Goldstein
+ * @author Riley Pierson and Gavin Clark
  * @version Spring 2025
  * 
  * An application that converts an input string using the
