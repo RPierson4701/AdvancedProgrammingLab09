@@ -37,15 +37,12 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 	// the anonymous extension of JPanel, to keep that method
 	// from getting too long
 	protected void redraw(Graphics g) {
-            /**
-                for (int i = 0; i < lines.size(); i++){
-                    (lines.get(i)).paint(g);
-                }
+
 		// draw all of the lines in the list
-		for (VanishingLine l : lines) {
+		for (AnimatedLine l : lines) {
 			l.paint(g);
 		}
-                * */
+               
 	}
 
 	/**
@@ -71,7 +68,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                             // remove the ones that are done along the way
                             int i = 0;
                             while (i < lines.size()) {
-                                    VanishingLine b = lines.get(i);
+                                    AnimatedLine b = lines.get(i);
                                     if (b.done()) {
                                             lines.remove(i);
                                     } else {
@@ -81,7 +78,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                             }
                             int j = 0;
                             while (j < falling.size()) {
-                                    FallingLine b = falling.get(j);
+                                    AnimatedLine b = falling.get(j);
                                     if (b.done()) {
                                             falling.remove(j);
                                     } else {

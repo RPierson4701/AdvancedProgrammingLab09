@@ -4,6 +4,8 @@
  */
 package edu.siena.csis225.lab9;
 
+import java.awt.Graphics;
+
 /**
  *
  * @author ra26pier
@@ -12,4 +14,5 @@ package edu.siena.csis225.lab9;
     public static final int DELAY_TIME = 1000;
     public static final int SLEEP_TIME = 33;
     public abstract boolean done();
+    public abstract void paint(Graphics g);
 }
