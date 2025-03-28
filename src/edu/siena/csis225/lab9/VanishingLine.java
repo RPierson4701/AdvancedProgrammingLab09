@@ -12,8 +12,9 @@ import javax.swing.*;
 
 
 /**
- *
- * @author ra26pier
+ * This class creates a line meant to vanish with time
+ * @author Riley Pierson and Gavin Clark
+ * @version Spring 2025
  */
 public class VanishingLine extends Thread implements AnimatedLine {
     private Point p1, p2;
@@ -26,6 +27,12 @@ public class VanishingLine extends Thread implements AnimatedLine {
     private boolean done;
     //private double speed;
 
+    /**
+     * This method constructs a line that will vanish
+     * @param p1 The first point
+     * @param p2 The second point
+     * @param container Where to store it
+     */
     public VanishingLine(Point p1, Point p2, JComponent container) {
 
         this.p1 = p1;
@@ -39,10 +46,11 @@ public class VanishingLine extends Thread implements AnimatedLine {
     }
     
     /**
-     * 
+     * This method runs an instance of a vanishing line
      */
     @Override
     public void run(){
+        //Sleep for a second
         try { 
                 sleep(DELAY_SLEEP);
                 //System.out.println("Sleep");
@@ -51,7 +59,7 @@ public class VanishingLine extends Thread implements AnimatedLine {
                 //p1.translate(0, (int)speed);
                 //speed += 0.3;
         }
-        
+        //If our color is not white
         while (curColor.getBlue() <= 255) {
             
             try { 
@@ -64,17 +72,21 @@ public class VanishingLine extends Thread implements AnimatedLine {
             }
             container.repaint();
         }
-        
+        //When our color is white
         done = true;
     }
 
     /**
-     * 
-     * @param g 
+     * This method draws our line
+     * @param g The Graphics component
      */
+    @Override
     public void paint(Graphics g) {
+        //Our color changes, need to reset color
         g.setColor(curColor);
         g.drawLine(p1.x, p1.y, p2.x, p2.y);
+        
+        //Get our next color
         int curVal = curColor.getBlue();
         if (curVal == 255 || (curVal + x >= 255) ){
             curColor = new Color(255, 255, 255);
@@ -85,6 +97,10 @@ public class VanishingLine extends Thread implements AnimatedLine {
         }
     }
     
+    /**
+     * If our line is white, we are done.
+     * @return Returns true if the line is white
+     */
     @Override
     public boolean done() {
 

@@ -13,7 +13,8 @@ import java.util.Random;
  * 
  * @author Jim Teresco
  * @author Ira Goldstein (modifications)
- * @author (completed by)
+ * @author Riley Pierson
+ * @author Gavin Clark
  * @version Spring 2025
  */
 
@@ -21,11 +22,13 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 
 	// a list of pairs of points to keep track of the start and end coordinates
 	// where we need to draw lines
+        //We kept our lines in separate arraylists
 	private ArrayList<AnimatedLine> lines = new ArrayList<>();
         private ArrayList<AnimatedLine> falling = new ArrayList<>();
         private ArrayList<AnimatedLine> rising = new ArrayList<>();
         private ArrayList<AnimatedLine> diag = new ArrayList<>();
         
+        //These booleans tell us which code to run later depending on the line type of interest
         private boolean newMouse;
         private boolean lineMouse;
         private boolean fallingMouse;
@@ -42,10 +45,19 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 	// from getting too long
 	protected void redraw(Graphics g) {
 
-		// draw all of the lines in the list
+		// draw all of the lines in each list
 		for (AnimatedLine l : lines) {
-			l.paint(g);
+                    l.paint(g);
 		}
+                for (AnimatedLine l: diag){
+                    l.paint(g);
+                }
+                for (AnimatedLine l: falling){
+                    l.paint(g);
+                }
+                for (AnimatedLine l: rising){
+                    l.paint(g);
+                }
                
 	}
 
@@ -68,7 +80,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                             // first, we should call the paintComponent method we are
                             // overriding in JPanel
                             super.paintComponent(g);
-                            // redraw each ball at its current position,
+                            // redraw each line at its current position,
                             // remove the ones that are done along the way
                             int i = 0;
                             while (i < lines.size()) {
@@ -80,6 +92,8 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                                             i++;
                                     }
                             }
+                            // redraw each line at its current position,
+                            // remove the ones that are done along the way                            
                             int j = 0;
                             while (j < falling.size()) {
                                     AnimatedLine b = falling.get(j);
@@ -90,6 +104,8 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                                             j++;
                                     }
                             }
+                            // redraw each line at its current position,
+                            // remove the ones that are done along the way
                             int k = 0;
                             while (k < rising.size()) {
                                     AnimatedLine b = rising.get(k);
@@ -100,6 +116,8 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                                             k++;
                                     }
                             }
+                            // redraw each line at its current position,
+                            // remove the ones that are done along the way
                             int l = 0;
                             while (l < diag.size()) {
                                     AnimatedLine b = diag.get(l);
@@ -125,21 +143,30 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 
 	@Override
 	public void mousePressed(MouseEvent e) {
-
+                //Get the pressed point
 		lastMouse = e.getPoint();
+                //This is a new line
                 newMouse = true;
 	}
 
 	@Override
 	public void mouseDragged(MouseEvent e) {
+            // If it is a new line, we will pick which type of line randomly
             if (newMouse){
+                //We have not set the line type, make these false for now
                 lineMouse = false;
                 fallingMouse = false;
                 risingMouse = false;
                 diagMouse = false;
+                
+                //Generating our random value
                 Random r = new Random();
                 int num = r.nextInt(0,4);
+                
+                //The value equates to a type of line
                 if (num == 0){
+                    
+                    //Falling line scenario
                     FallingLine vl = new FallingLine(lastMouse, e.getPoint(), panel);
                     falling.add(vl);
                     lastMouse = e.getPoint();
@@ -149,6 +176,8 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                     vl.start();
                 }
                 else if (num == 1){
+                    
+                    //VanishingLine scenario
                     VanishingLine vl = new VanishingLine(lastMouse, e.getPoint(), panel);
                     lines.add(vl);
                     lastMouse = e.getPoint();
@@ -158,6 +187,8 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                     vl.start();
                 }
                 else if (num == 2){
+                    
+                    //RisingLine scenario
                     RisingLine vl = new RisingLine(lastMouse, e.getPoint(), panel);
                     rising.add(vl);
                     lastMouse = e.getPoint();
@@ -167,6 +198,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                     vl.start();
                 }
                 else if (num == 3){
+                    //DiagonalLine Scenario
                     DiagonalLine vl = new DiagonalLine(lastMouse, e.getPoint(), panel);
                     diag.add(vl);
                     lastMouse = e.getPoint();
@@ -176,7 +208,10 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                     vl.start();
                 }
             }
+            
+            //These else if statements run if it is not a new line, we have selected true for one of these booleans for the appropriate type of line to add
             else if (fallingMouse){
+                //FallingLine Scenario
                 FallingLine vl = new FallingLine(lastMouse, e.getPoint(), panel);
                 falling.add(vl);
                 lastMouse = e.getPoint();
@@ -186,6 +221,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 vl.start();
             }
             else if (lineMouse){
+                //VanishingLine Scenario
                 VanishingLine vl = new VanishingLine(lastMouse, e.getPoint(), panel);
                 lines.add(vl);
                 lastMouse = e.getPoint();
@@ -195,6 +231,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 vl.start();
             }
             else if (risingMouse){
+                //RisingLine Scenario
                 RisingLine vl = new RisingLine(lastMouse, e.getPoint(), panel);
                 rising.add(vl);
                 lastMouse = e.getPoint();
@@ -204,6 +241,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 vl.start();                
             }
             else if (diagMouse){
+                //DiagonalLine Scenario                
                 DiagonalLine vl = new DiagonalLine(lastMouse, e.getPoint(), panel);
                 diag.add(vl);
                 lastMouse = e.getPoint();
@@ -213,6 +251,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 vl.start();                
             }
             else {
+                //We should not reach this statement
                 System.out.println("We have issues :(");
             }
             
