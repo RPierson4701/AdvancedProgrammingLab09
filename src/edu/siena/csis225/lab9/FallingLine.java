@@ -12,7 +12,7 @@ public class FallingLine extends Thread {
 
     private Point p1, p2;
     public static final int SLEEP_TIME = 1000;
-    public static final int DELAY_TIME = 330;
+    public static final int DELAY_TIME = 33;
         // pixels to move each frame
     private double ySpeed;
     private JComponent container;
@@ -27,6 +27,7 @@ public class FallingLine extends Thread {
         this.container = container;
         this.screenSize = container.getHeight();
         this.done = false;
+        this.ySpeed = 1.0;
     }
 
     public void paint(Graphics g) {
@@ -62,6 +63,10 @@ public class FallingLine extends Thread {
         }
 
         done = true;
+    }
+    
+    public boolean done(){
+        return done;
     }
 
 }
