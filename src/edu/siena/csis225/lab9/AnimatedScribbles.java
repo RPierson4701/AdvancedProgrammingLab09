@@ -4,6 +4,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 import javax.swing.*;
+import java.util.Random;
 
 /**
  * This program draws a series of "Scribbles". When the mouse is pressed
@@ -21,6 +22,11 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 	// a list of pairs of points to keep track of the start and end coordinates
 	// where we need to draw lines
 	private ArrayList<VanishingLine> lines = new ArrayList<>();
+        private ArrayList<FallingLine> falling = new ArrayList<>();
+        
+        private boolean newMouse;
+        private boolean lineMouse;
+        private boolean fallingMouse;
 
 	// previous mouse point for the next line to draw
 	private Point lastMouse;
@@ -86,16 +92,59 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 	public void mousePressed(MouseEvent e) {
 
 		lastMouse = e.getPoint();
+                newMouse = true;
 	}
 
 	@Override
 	public void mouseDragged(MouseEvent e) {
-                VanishingLine vl = new VanishingLine(lastMouse, e.getPoint(), panel);
-		lines.add(vl);
-		lastMouse = e.getPoint();
-                
+            if (newMouse){
+                lineMouse = false;
+                fallingMouse = false;
+                Random r = new Random();
+                int num = r.nextInt(0,2);
+                if (num == 0){
+                    FallingLine vl = new FallingLine(lastMouse, e.getPoint(), panel);
+                    falling.add(vl);
+                    lastMouse = e.getPoint();
+                    newMouse = false;
+                    fallingMouse = true;
+
+                    vl.start();
+                }
+                else if (num == 1){
+                    VanishingLine vl = new VanishingLine(lastMouse, e.getPoint(), panel);
+                    lines.add(vl);
+                    lastMouse = e.getPoint();
+                    newMouse = false;
+                    lineMouse = true;
+
+                    vl.start();
+                }
+            }
+            else if (fallingMouse){
+                FallingLine vl = new FallingLine(lastMouse, e.getPoint(), panel);
+                falling.add(vl);
+                lastMouse = e.getPoint();
+                newMouse = false;
+                fallingMouse = true;
+
                 vl.start();
-		panel.repaint();
+            }
+            else if (lineMouse){
+                VanishingLine vl = new VanishingLine(lastMouse, e.getPoint(), panel);
+                lines.add(vl);
+                lastMouse = e.getPoint();
+                newMouse = false;
+                lineMouse = true;
+
+                vl.start();
+            }
+            else {
+                System.out.println("We have issues :(");
+            }
+            
+            
+            panel.repaint();
 	}
 
 	public static void main(String args[]) {
