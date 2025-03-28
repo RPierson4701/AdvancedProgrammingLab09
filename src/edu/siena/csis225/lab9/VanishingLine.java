@@ -44,7 +44,7 @@ public class VanishingLine extends Thread {
     public void run(){
         try { 
                 sleep(10000);
-                System.out.println("Sleep");
+                //System.out.println("Sleep");
             }
         catch (InterruptedException e){
                 //p1.translate(0, (int)speed);
@@ -55,7 +55,7 @@ public class VanishingLine extends Thread {
             
             try { 
                 sleep(330);
-                System.out.println("Sleep2");
+                //System.out.println("Sleep2");
             }
             catch (InterruptedException e){
                 //p1.translate(0, (int)speed);
