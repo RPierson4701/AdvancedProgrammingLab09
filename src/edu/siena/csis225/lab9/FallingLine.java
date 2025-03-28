@@ -8,11 +8,11 @@ import javax.swing.JComponent;
  * @author Jim Teresco (starter code)
  * @version Spring 2025
  */
-public class FallingLine extends Thread {
+public class FallingLine extends Thread implements AnimatedLine {
 
     private Point p1, p2;
-    public static final int SLEEP_TIME = 1000;
-    public static final int DELAY_TIME = 33;
+    private final int DELAY_SLEEP = AnimatedLine.SLEEP_TIME;
+    private final int DELAY_TIME = AnimatedLine.DELAY_TIME;
         // pixels to move each frame
     private double ySpeed;
     private JComponent container;

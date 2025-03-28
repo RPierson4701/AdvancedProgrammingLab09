@@ -15,12 +15,13 @@ import javax.swing.*;
  *
  * @author ra26pier
  */
-public class VanishingLine extends Thread {
+public class VanishingLine extends Thread implements AnimatedLine {
     private Point p1, p2;
     private Color curColor;
     private JComponent container;
     private final int x;
-    private final int DELAY_SLEEP = 1000;
+    private final int DELAY_SLEEP = AnimatedLine.SLEEP_TIME;
+    private final int DELAY_TIME = AnimatedLine.DELAY_TIME;
     private int screenSize;
     private boolean done;
     //private double speed;
@@ -43,7 +44,7 @@ public class VanishingLine extends Thread {
     @Override
     public void run(){
         try { 
-                sleep(10000);
+                sleep(DELAY_SLEEP);
                 //System.out.println("Sleep");
             }
         catch (InterruptedException e){
@@ -54,7 +55,7 @@ public class VanishingLine extends Thread {
         while (curColor.getBlue() <= 255) {
             
             try { 
-                sleep(330);
+                sleep(DELAY_TIME);
                 //System.out.println("Sleep2");
             }
             catch (InterruptedException e){

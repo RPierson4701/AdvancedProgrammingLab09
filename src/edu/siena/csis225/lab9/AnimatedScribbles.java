@@ -21,8 +21,8 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 
 	// a list of pairs of points to keep track of the start and end coordinates
 	// where we need to draw lines
-	private ArrayList<VanishingLine> lines = new ArrayList<>();
-        private ArrayList<FallingLine> falling = new ArrayList<>();
+	private ArrayList<AnimatedLine> lines = new ArrayList<>();
+        private ArrayList<AnimatedLine> falling = new ArrayList<>();
         
         private boolean newMouse;
         private boolean lineMouse;
@@ -37,11 +37,15 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 	// the anonymous extension of JPanel, to keep that method
 	// from getting too long
 	protected void redraw(Graphics g) {
-
+            /**
+                for (int i = 0; i < lines.size(); i++){
+                    (lines.get(i)).paint(g);
+                }
 		// draw all of the lines in the list
 		for (VanishingLine l : lines) {
 			l.paint(g);
 		}
+                * */
 	}
 
 	/**
