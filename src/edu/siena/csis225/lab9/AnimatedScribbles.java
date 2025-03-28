@@ -75,6 +75,16 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                                             i++;
                                     }
                             }
+                            int j = 0;
+                            while (j < falling.size()) {
+                                    FallingLine b = falling.get(j);
+                                    if (b.done()) {
+                                            falling.remove(j);
+                                    } else {
+                                            b.paint(g);
+                                            j++;
+                                    }
+                            }
                             // redraw our graphics items
                             redraw(g);
                         }
