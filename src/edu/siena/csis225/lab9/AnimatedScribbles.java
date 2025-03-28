@@ -23,10 +23,12 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 	// where we need to draw lines
 	private ArrayList<AnimatedLine> lines = new ArrayList<>();
         private ArrayList<AnimatedLine> falling = new ArrayList<>();
+        private ArrayList<AnimatedLine> rising = new ArrayList<>();
         
         private boolean newMouse;
         private boolean lineMouse;
         private boolean fallingMouse;
+        private boolean risingMouse;
 
 	// previous mouse point for the next line to draw
 	private Point lastMouse;
@@ -111,8 +113,9 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
             if (newMouse){
                 lineMouse = false;
                 fallingMouse = false;
+                risingMouse = false;
                 Random r = new Random();
-                int num = r.nextInt(0,2);
+                int num = r.nextInt(0,3);
                 if (num == 0){
                     FallingLine vl = new FallingLine(lastMouse, e.getPoint(), panel);
                     falling.add(vl);
@@ -128,6 +131,15 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                     lastMouse = e.getPoint();
                     newMouse = false;
                     lineMouse = true;
+
+                    vl.start();
+                }
+                else if (num == 2){
+                    RisingLine vl = new RisingLine(lastMouse, e.getPoint(), panel);
+                    lines.add(vl);
+                    lastMouse = e.getPoint();
+                    newMouse = false;
+                    risingMouse = true;
 
                     vl.start();
                 }
@@ -149,6 +161,15 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 lineMouse = true;
 
                 vl.start();
+            }
+            else if (risingMouse){
+                RisingLine vl = new RisingLine(lastMouse, e.getPoint(), panel);
+                lines.add(vl);
+                lastMouse = e.getPoint();
+                newMouse = false;
+                risingMouse = true;
+
+                vl.start();                
             }
             else {
                 System.out.println("We have issues :(");

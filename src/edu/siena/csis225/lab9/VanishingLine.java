@@ -85,6 +85,7 @@ public class VanishingLine extends Thread implements AnimatedLine {
         }
     }
     
+    @Override
     public boolean done() {
 
     return done;

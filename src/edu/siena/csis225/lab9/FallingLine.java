@@ -65,6 +65,7 @@ public class FallingLine extends Thread implements AnimatedLine {
         done = true;
     }
     
+    @Override
     public boolean done(){
         return done;
     }

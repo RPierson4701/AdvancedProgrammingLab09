@@ -11,8 +11,8 @@ import java.awt.Graphics;
  * @author ra26pier
  */
  interface AnimatedLine{
-    public static final int DELAY_TIME = 1000;
-    public static final int SLEEP_TIME = 33;
+    public static final int SLEEP_TIME = 1000;
+    public static final int DELAY_TIME = 33;
     public abstract boolean done();
     public abstract void paint(Graphics g);
 }
