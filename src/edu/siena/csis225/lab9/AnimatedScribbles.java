@@ -24,11 +24,13 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
 	private ArrayList<AnimatedLine> lines = new ArrayList<>();
         private ArrayList<AnimatedLine> falling = new ArrayList<>();
         private ArrayList<AnimatedLine> rising = new ArrayList<>();
+        private ArrayList<AnimatedLine> diag = new ArrayList<>();
         
         private boolean newMouse;
         private boolean lineMouse;
         private boolean fallingMouse;
         private boolean risingMouse;
+        private boolean diagMouse;
 
 	// previous mouse point for the next line to draw
 	private Point lastMouse;
@@ -88,6 +90,26 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                                             j++;
                                     }
                             }
+                            int k = 0;
+                            while (k < rising.size()) {
+                                    AnimatedLine b = rising.get(k);
+                                    if (b.done()) {
+                                            rising.remove(k);
+                                    } else {
+                                            b.paint(g);
+                                            k++;
+                                    }
+                            }
+                            int l = 0;
+                            while (l < diag.size()) {
+                                    AnimatedLine b = diag.get(l);
+                                    if (b.done()) {
+                                            diag.remove(l);
+                                    } else {
+                                            b.paint(g);
+                                            l++;
+                                    }
+                            }                            
                             // redraw our graphics items
                             redraw(g);
                         }
@@ -114,8 +136,9 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 lineMouse = false;
                 fallingMouse = false;
                 risingMouse = false;
+                diagMouse = false;
                 Random r = new Random();
-                int num = r.nextInt(0,3);
+                int num = r.nextInt(0,4);
                 if (num == 0){
                     FallingLine vl = new FallingLine(lastMouse, e.getPoint(), panel);
                     falling.add(vl);
@@ -136,10 +159,19 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 }
                 else if (num == 2){
                     RisingLine vl = new RisingLine(lastMouse, e.getPoint(), panel);
-                    lines.add(vl);
+                    rising.add(vl);
                     lastMouse = e.getPoint();
                     newMouse = false;
                     risingMouse = true;
+
+                    vl.start();
+                }
+                else if (num == 3){
+                    DiagonalLine vl = new DiagonalLine(lastMouse, e.getPoint(), panel);
+                    diag.add(vl);
+                    lastMouse = e.getPoint();
+                    newMouse = false;
+                    diagMouse = true;
 
                     vl.start();
                 }
@@ -164,10 +196,19 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
             }
             else if (risingMouse){
                 RisingLine vl = new RisingLine(lastMouse, e.getPoint(), panel);
-                lines.add(vl);
+                rising.add(vl);
                 lastMouse = e.getPoint();
                 newMouse = false;
                 risingMouse = true;
+
+                vl.start();                
+            }
+            else if (diagMouse){
+                DiagonalLine vl = new DiagonalLine(lastMouse, e.getPoint(), panel);
+                diag.add(vl);
+                lastMouse = e.getPoint();
+                newMouse = false;
+                diagMouse = true;
 
                 vl.start();                
             }
