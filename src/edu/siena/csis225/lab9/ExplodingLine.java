@@ -21,11 +21,12 @@ public class ExplodingLine extends Thread implements AnimatedLine{
     
     //These values are obtained from our interface
     private final int DELAY_SLEEP = AnimatedLine.SLEEP_TIME;
+    //Duration of explosion in ms
+    private final int EXPLOSION_TIME = 100;
     
-    // pixels to move each frame
-    private double ySpeed;
     private JComponent container;
     private boolean done;
+    private boolean explosion;
     
     /**
      * This method constructs a line that will travel diagonally
@@ -41,6 +42,7 @@ public class ExplodingLine extends Thread implements AnimatedLine{
         this.container = container;
         // whether the line has disappeared
         this.done = false;
+        this.explosion = false;
     }
     
     /**
@@ -50,8 +52,24 @@ public class ExplodingLine extends Thread implements AnimatedLine{
     @Override
     public void paint(Graphics g) {
         //These are alwaus black
-        g.setColor(Color.BLACK);
-        g.drawLine(p1.x, p1.y, p2.x, p2.y);
+        if(explosion){
+        
+            int midPointX = (p1.x + p2.x) / 2;
+            int midPointY = (p1.y + p2.y) / 2;
+        
+            double distX = p2.x - p1.x;
+            double distY = p2.y - p1.y;
+        
+            int diameter = (int) Math.round(Math.sqrt(distX * distX + distY * distY));
+            int radius = diameter / 2;
+        
+            g.setColor(Color.RED);
+            g.fillOval(midPointX - radius, midPointY - radius, diameter, diameter);
+    }
+        else if(!done){
+            g.setColor(Color.BLACK);
+            g.drawLine(p1.x, p1.y, p2.x, p2.y);
+        }
     }
     
     /**
@@ -59,42 +77,28 @@ public class ExplodingLine extends Thread implements AnimatedLine{
      */
     @Override
     public void run() {
-        //We sleep for a second
-            try {
-                sleep(DELAY_SLEEP);
-            } catch (InterruptedException e) {
-            }
-        // the run method is what runs in this object's thread for the
-        // time it is "alive"
-
-        // this Line's life as a thread will continue as long as this
-        // line is still located on the visible part of the screen
-        while (p1.y < screenSize) {
-            try {
-                sleep(DELAY_TIME);
-            } catch (InterruptedException e) {
-            }
-            // every 30 ms or so, we move the coordinates of the line down
-            // by a pixel
-            p1.translate(0, (int)ySpeed);
-            p2.translate(0, (int)ySpeed);
-            ySpeed += 0.3;
-
-            // if we want to see the ball move to its new position, we
-            // need to schedule a paint event on this container
-            container.repaint();
+        try {
+            sleep(DELAY_SLEEP);  // Pause for 1 second
+        } catch (InterruptedException e) {
+            return;
         }
 
-        //When our line is out of view
+        explosion = true;
+        container.repaint();
+
+        try {
+            sleep(EXPLOSION_TIME);  // Show explosion for a brief moment
+        } catch (InterruptedException e) {
+            return;
+        }
+
+        explosion = false;
         done = true;
+        container.repaint();  // Force one last repaint to remove line
     }
-    
-    /**
-     * This gets the value of done
-     * @return Return true if the line should disappear
-     */
+
     @Override
-    public boolean done(){
+    public boolean done() {
         return done;
     }
 }
