@@ -230,7 +230,6 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                     lastMouse = e.getPoint();
                     newMouse = false;
                     explodingMouse = true;
-                    // No explodingMouse boolean needed, as it's one-shot
                     vl.start();
                 }
             }
@@ -273,6 +272,16 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 lastMouse = e.getPoint();
                 newMouse = false;
                 diagMouse = true;
+
+                vl.start();                
+            }
+            else if (explodingMouse){
+                // ExplodingLine Scenario
+                ExplodingLine vl = new ExplodingLine(lastMouse, e.getPoint(), panel);
+                exploding.add(vl);
+                lastMouse = e.getPoint();
+                newMouse = false;
+                explodingMouse = true;
 
                 vl.start();                
             }
