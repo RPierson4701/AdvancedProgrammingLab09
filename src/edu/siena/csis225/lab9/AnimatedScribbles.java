@@ -28,6 +28,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
         private ArrayList<AnimatedLine> rising = new ArrayList<>();
         private ArrayList<AnimatedLine> diag = new ArrayList<>();
         private ArrayList<AnimatedLine> exploding = new ArrayList<>();
+        private ArrayList<AnimatedLine> parallel = new ArrayList<>();
         
         //These booleans tell us which code to run later depending on the line type of interest
         private boolean newMouse;
@@ -36,6 +37,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
         private boolean risingMouse;
         private boolean diagMouse;
         private boolean explodingMouse;
+        private boolean parallelMouse;
 
 	// previous mouse point for the next line to draw
 	private Point lastMouse;
@@ -61,6 +63,9 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                     l.paint(g);
                 }
                 for (AnimatedLine l: exploding){
+                    l.paint(g);
+                }
+                for (AnimatedLine l: parallel) {
                     l.paint(g);
                 }
                
@@ -143,6 +148,16 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                                         m++;
                                     }
                             }
+                            int n = 0;
+                            while (n < parallel.size()) {
+                                AnimatedLine b = parallel.get(n);
+                                if (b.done()) {
+                                    parallel.remove(n);
+                                } else {
+                                    b.paint(g);
+                                    n++;
+                                }
+                            }
                             // redraw our graphics items
                             redraw(g);
                         }
@@ -177,7 +192,7 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 
                 //Generating our random value
                 Random r = new Random();
-                int num = r.nextInt(0,5);
+                int num = r.nextInt(0,6);
                 
                 //The value equates to a type of line
                 if (num == 0){
@@ -232,6 +247,16 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                     explodingMouse = true;
                     vl.start();
                 }
+                else if (num == 5) {
+                    // ParallelLine scenario
+                    ParallelLine vl = new ParallelLine(lastMouse, e.getPoint(), panel);
+                    parallel.add(vl);
+                    lastMouse = e.getPoint();
+                    newMouse = false;
+                    parallelMouse = true;
+
+                    vl.start();
+                }
             }
             
             //These else if statements run if it is not a new line, we have selected true for one of these booleans for the appropriate type of line to add
@@ -284,6 +309,15 @@ public class AnimatedScribbles extends MouseAdapter implements Runnable {
                 explodingMouse = true;
 
                 vl.start();                
+            }
+            else if (parallelMouse) {
+                ParallelLine vl = new ParallelLine(lastMouse, e.getPoint(), panel);
+                parallel.add(vl);
+                lastMouse = e.getPoint();
+                newMouse = false;
+                parallelMouse = true;
+
+                vl.start();
             }
             else {
                 //We should not reach this statement
